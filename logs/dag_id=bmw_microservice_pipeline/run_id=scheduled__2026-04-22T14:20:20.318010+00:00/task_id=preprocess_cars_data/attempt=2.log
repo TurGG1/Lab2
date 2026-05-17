@@ -1,0 +1,28 @@
+[2026-04-22T14:26:30.210+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: bmw_microservice_pipeline.preprocess_cars_data scheduled__2026-04-22T14:20:20.318010+00:00 [queued]>
+[2026-04-22T14:26:30.227+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: bmw_microservice_pipeline.preprocess_cars_data scheduled__2026-04-22T14:20:20.318010+00:00 [queued]>
+[2026-04-22T14:26:30.228+0000] {taskinstance.py:1361} INFO - Starting attempt 2 of 2
+[2026-04-22T14:26:30.253+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): preprocess_cars_data> on 2026-04-22 14:20:20.318010+00:00
+[2026-04-22T14:26:30.260+0000] {standard_task_runner.py:57} INFO - Started process 188 to run task
+[2026-04-22T14:26:30.267+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'bmw_microservice_pipeline', 'preprocess_cars_data', 'scheduled__2026-04-22T14:20:20.318010+00:00', '--job-id', '48', '--raw', '--subdir', 'DAGS_FOLDER/bmw_dag.py', '--cfg-path', '/tmp/tmpoqwdbw7f']
+[2026-04-22T14:26:30.271+0000] {standard_task_runner.py:85} INFO - Job 48: Subtask preprocess_cars_data
+[2026-04-22T14:26:30.360+0000] {task_command.py:416} INFO - Running <TaskInstance: bmw_microservice_pipeline.preprocess_cars_data scheduled__2026-04-22T14:20:20.318010+00:00 [running]> on host 9ddc63517725
+[2026-04-22T14:26:30.631+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='student' AIRFLOW_CTX_DAG_ID='bmw_microservice_pipeline' AIRFLOW_CTX_TASK_ID='preprocess_cars_data' AIRFLOW_CTX_EXECUTION_DATE='2026-04-22T14:20:20.318010+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-04-22T14:20:20.318010+00:00'
+[2026-04-22T14:26:30.633+0000] {logging_mixin.py:154} INFO - ==================================================
+[2026-04-22T14:26:30.634+0000] {logging_mixin.py:154} INFO - PREPROCESSING DATA
+[2026-04-22T14:26:30.634+0000] {logging_mixin.py:154} INFO - ==================================================
+[2026-04-22T14:26:30.690+0000] {logging_mixin.py:154} INFO - Initial shape: (3072, 11)
+[2026-04-22T14:26:30.713+0000] {logging_mixin.py:154} INFO - Removed 0 duplicates
+[2026-04-22T14:26:30.717+0000] {logging_mixin.py:154} INFO - Removed 0 rows with null values
+[2026-04-22T14:26:30.718+0000] {taskinstance.py:1937} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 192, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 209, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/bmw_dag.py", line 54, in preprocess_cars_data
+    from sklearn.preprocessing import OrdinalEncoder
+ModuleNotFoundError: No module named 'sklearn'
+[2026-04-22T14:26:30.746+0000] {taskinstance.py:1400} INFO - Marking task as FAILED. dag_id=bmw_microservice_pipeline, task_id=preprocess_cars_data, execution_date=20260422T142020, start_date=20260422T142630, end_date=20260422T142630
+[2026-04-22T14:26:30.772+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 48 for task preprocess_cars_data (No module named 'sklearn'; 188)
+[2026-04-22T14:26:30.796+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2026-04-22T14:26:30.844+0000] {taskinstance.py:2778} INFO - 0 downstream tasks scheduled from follow-on schedule check
